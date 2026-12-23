@@ -1097,7 +1097,17 @@ class McpOAuth {
     return base64Url.decode(base64Url.normalize(text));
   }
 
+  /// The fields of the body. From dox_core 3.3, a body that is not valid
+  /// throws on a read: the client gets an OAuth error for it.
   static Map<String, dynamic> _body(DoxRequest req) {
+    try {
+      return _fields(req);
+    } on BadRequestException catch (error) {
+      throw McpOAuthException('invalid_request', '${error.message}');
+    }
+  }
+
+  static Map<String, dynamic> _fields(DoxRequest req) {
     RequestBody body = req.requestBody;
     if (body.kind == BodyKind.invalidJson) {
       throw const McpOAuthException('invalid_request', 'The body is not JSON');
