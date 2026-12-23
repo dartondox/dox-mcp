@@ -295,6 +295,36 @@ void main() {
     });
   });
 
+  group('a body that is not valid', () {
+    test('the public routes answer with an OAuth error', () async {
+      for (String path in <String>['/oauth/register', '/oauth/token']) {
+        for (var (String type, String body) in <(String, String)>[
+          ('application/json', '{"grant_type":'),
+          ('application/json', '${'[' * 600}${']' * 600}'),
+          ('application/x-www-form-urlencoded', 'grant_type=%ZZ'),
+        ]) {
+          TestResponse res = await client.post(
+            path,
+            headers: <String, String>{'content-type': type},
+            body: body,
+          );
+          res.expectStatus(400);
+          // dox_core before 3.3 gives an empty map for a bad form
+          expect(
+            res.json['error'],
+            anyOf(
+              'invalid_request',
+              'unsupported_grant_type',
+              'invalid_redirect_uri',
+            ),
+            reason: '$path $body',
+          );
+          expect(res.header('access-control-allow-origin'), '*');
+        }
+      }
+    });
+  });
+
   group('register limits', () {
     test('a too long redirect address is refused', () async {
       String base = 'https://ok.test/';

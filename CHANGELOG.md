@@ -1,3 +1,7 @@
+## Unreleased
+
+- Fix: with dox_core 3.3, an OAuth endpoint gives the OAuth error `invalid_request` for a form that is not valid.
+
 ## 3.2.3
 
 - Faster: `McpOAuthHttpFetcher` loads a client metadata document through the native client of [dox_http_client](https://pub.dev/packages/dox_http_client). The guards against SSRF do not change: the fetcher checks every address of the host and connects only to the checked address.
