@@ -1,6 +1,7 @@
 ## Unreleased
 
 - Fix: with dox_core 3.3, an OAuth endpoint gives the OAuth error `invalid_request` for a form that is not valid.
+- Changed: the package accepts `dox_http_client` 0.1.0.
 
 ## 3.2.3
 
