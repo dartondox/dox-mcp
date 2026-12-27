@@ -1,6 +1,7 @@
 import 'dart:async';
-import 'dart:convert';
+import 'dart:convert' show base64;
 
+import 'package:dox_convert/dox_convert.dart' show utf8;
 import 'package:dox_core/dox_core.dart';
 import 'package:dox_mcp/src/json_rpc.dart';
 import 'package:dox_mcp/src/mcp_request_state.dart';

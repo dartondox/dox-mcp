@@ -2,6 +2,8 @@
 
 - Fix: with dox_core 3.3, an OAuth endpoint gives the OAuth error `invalid_request` for a form that is not valid.
 - Changed: the package accepts `dox_http_client` 0.1.0.
+- Faster: the package now uses the JSON code of `dox_convert`, which is faster than `dart:convert`. The results and the errors do not change.
+- This package now depends on `dox_convert`.
 
 ## 3.2.3
 
